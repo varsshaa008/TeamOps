@@ -1,0 +1,364 @@
+.teamops-footer {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--obsidian);
+}
+
+/* Animated marquee */
+
+.footer-marquee {
+  width: 100%;
+  overflow: hidden;
+  background: var(--graphite);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0;
+}
+
+.footer-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: footer-marquee 28s linear infinite;
+}
+
+.footer-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.footer-marquee-group > span {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding-right: 30px;
+
+  color: var(--off-white);
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.footer-marquee-group svg {
+  color: var(--lime);
+  flex-shrink: 0;
+}
+
+.footer-marquee:hover .footer-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes footer-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Lime CTA section */
+
+.footer-cta {
+  position: relative;
+  padding: 45px 6% 75px;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: var(--lime);
+  color: var(--obsidian);
+}
+
+.footer-cta-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(16, 17, 16, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(16, 17, 16, 0.045) 1px,
+      transparent 1px
+    );
+
+  background-size: 60px 60px;
+}
+
+.footer-cta-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(16, 17, 16, 0.2);
+}
+
+.footer-cta-content {
+  text-align: center;
+  padding-top: 35px;
+}
+
+.footer-asterisk {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.footer-asterisk svg {
+  animation: footer-spin 16s linear infinite;
+}
+
+@keyframes footer-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.footer-cta-content h2 {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 13vw, 14rem);
+  line-height: 0.85;
+  letter-spacing: -0.09em;
+  font-weight: 700;
+}
+
+.footer-cta-content > p {
+  font-size: 15px;
+  max-width: 420px;
+  margin: 30px auto 0;
+  line-height: 1.7;
+}
+
+.footer-start-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+
+  padding: 20px 30px;
+  margin-top: 30px;
+
+  background: var(--obsidian);
+  color: var(--lime);
+  border: 1px solid var(--obsidian);
+  border-radius: 60px;
+
+  font-size: 15px;
+  font-weight: 800;
+
+  transition: box-shadow 0.3s ease;
+}
+
+.footer-start-button:hover {
+  box-shadow: 0 10px 40px rgba(16, 17, 16, 0.25);
+}
+
+.footer-cta-content .footer-signup-note {
+  max-width: 340px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  margin-top: 22px;
+  opacity: 0.75;
+}
+
+/* Main footer */
+
+.footer-main {
+  padding: 65px 6% 25px;
+  background: var(--obsidian);
+}
+
+.footer-main-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr auto;
+  gap: 40px;
+}
+
+.footer-brand > a {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 45px;
+  font-weight: 700;
+  letter-spacing: -0.09em;
+}
+
+.footer-brand > a span {
+  color: var(--lime);
+}
+
+.footer-brand p {
+  color: var(--ash);
+  font-size: 12px;
+  line-height: 1.9;
+  margin-top: 15px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.footer-links h4 {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--ash);
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--off-white);
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: var(--lime);
+}
+
+.footer-links a svg {
+  color: var(--lime);
+}
+
+/* Back to top */
+
+.footer-back {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-back-button {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--lime);
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.footer-back-button:hover {
+  background: var(--lime);
+  color: var(--obsidian);
+}
+
+.footer-back > span {
+  font-family: var(--font-mono);
+  color: var(--ash);
+  font-size: 8px;
+}
+
+/* Bottom line */
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  margin-top: 55px;
+  padding-top: 25px;
+  border-top: 1px solid var(--border);
+
+  color: var(--ash);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.07em;
+}
+
+.footer-system {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--lime);
+}
+
+.footer-system > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 12px var(--lime);
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+  .footer-main-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .footer-back {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 500px) {
+  .footer-cta {
+    padding: 30px 5% 50px;
+  }
+
+  .footer-cta-top {
+    font-size: 7px;
+  }
+
+  .footer-cta-content h2 {
+    font-size: clamp(3.8rem, 14vw, 6rem);
+  }
+
+  .footer-asterisk svg {
+    width: 55px;
+    height: 55px;
+  }
+
+  .footer-cta-content > p {
+    font-size: 13px;
+  }
+
+  .footer-main {
+    padding: 45px 5% 25px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-marquee-track,
+  .footer-asterisk svg {
+    animation: none;
+  }
+}
